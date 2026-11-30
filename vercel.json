@@ -9,7 +9,7 @@
   "crons": [
     {
       "path": "/api/scout/trigger",
-      "schedule": "30 3,12 * * *"
+      "schedule": "30 3 * * *"
     }
   ]
 }
