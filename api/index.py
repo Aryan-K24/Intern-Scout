@@ -18,15 +18,21 @@ class VercelPathMiddleware:
         raw_path = environ.get('PATH_INFO', '')
         query_string = environ.get('QUERY_STRING', '')
 
-        # 1. Check if route was forwarded via query parameter __route
         parsed_qs = urllib.parse.parse_qs(query_string, keep_blank_values=True)
+        route = None
         if '__route' in parsed_qs:
             route = parsed_qs.pop('__route')[0]
-            environ['PATH_INFO'] = route if route.startswith('/') else '/' + route
+        elif 'path' in parsed_qs:
+            route = parsed_qs.pop('path')[0]
+
+        if route is not None:
+            if not route.startswith('/'):
+                route = '/' + route
+            environ['PATH_INFO'] = route
             environ['QUERY_STRING'] = urllib.parse.urlencode([(k, v) for k, vs in parsed_qs.items() for v in vs])
             return self.wsgi_app(environ, start_response)
 
-        # 2. Check if route was forwarded via path rewrite /api/index/...
+        # Fallback for root /api/index
         for prefix in ('/api/index.py', '/api/index'):
             if raw_path == prefix or raw_path == prefix + '/':
                 environ['PATH_INFO'] = '/'
