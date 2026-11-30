@@ -1,0 +1,76 @@
+{
+  "name": "Aryan Kulkarni",
+  "email": "kulkarni.aryan247@gmail.com",
+  "phone": "+91 9449537187",
+  "location": "Bengaluru, Karnataka, India",
+  "portfolio": "https://aryankulkarni.vercel.app/",
+  "github": "https://github.com/Aryan-K24",
+  "linkedin": "https://www.linkedin.com/in/aryan-kulkarni24/",
+  "calendly": "https://calendly.com/kulkarni-aryan247",
+  "education": {
+    "degree": "B.Tech. in Computer Science & Engineering (Honours)",
+    "major": "Artificial Intelligence & Machine Learning (AI/ML)",
+    "minor": "Design Thinking & Business Entrepreneurship",
+    "institution": "RV University, Bengaluru, India",
+    "semester": "Semester 03 (2nd Year)",
+    "expected_graduation": "2027"
+  },
+  "current_experience": "AI Intern at FlyRank AI (applying AI/ML models to production product work)",
+  "freelance_experience": "Freelance Web Developer (independently delivered a professional client website end-to-end for a cybersecurity client using Figma, HTML, CSS, and JavaScript, managing project scope, client requirements, and deployment)",
+  "leadership": "Secretary at FOSS Club (Free and Open Source Software); Active in NSS, The Representatives, Iterium Club, and IET",
+  "certifications": [
+    "Prompt Engineering: Shaping Better AI Responses — IBM SkillsBuild",
+    "Build Your First Chatbot — IBM SkillsBuild"
+  ],
+  "technical_skills": {
+    "languages": ["Python", "JavaScript", "TypeScript", "C", "HTML5", "CSS3", "SQL"],
+    "frontend": ["React.js", "Next.js", "Tailwind CSS", "shadcn/ui", "ReactFlow", "PWA (Progressive Web Apps)"],
+    "backend_cloud": ["Node.js", "Firebase Firestore", "RESTful APIs", "Netlify", "Vercel"],
+    "ai_ml": ["Gemini API", "LLM Orchestration", "Streaming Token Architectures", "Prompt Engineering", "Data Preprocessing"],
+    "tools_automation": ["Python Scripting", "Playwright", "Browser Automation", "Workflow Automation", "Git", "GitHub", "Android TWA", "VS Code"]
+  },
+  "key_projects": [
+    {
+      "name": "Budget Buddy",
+      "status": "Published on Google Play Store",
+      "playstore_url": "https://play.google.com/store/apps/details?id=app.budgetbuddy.finance",
+      "github_url": "https://github.com/Aryan-K24/Budget-Buddy-",
+      "tech": ["Firebase Firestore", "PWA", "JavaScript", "HTML/CSS", "Android TWA"],
+      "description": "A full-featured personal finance application published on the Google Play Store. Features an expense dashboard, a savings planner that projects goal timelines from income and savings rate, and a tracker for irregular income. Demonstrates robust application architecture, state synchronization, and building for user trust."
+    },
+    {
+      "name": "Founder Companion (Foundry)",
+      "status": "Live Web Application",
+      "live_url": "https://founder-companion.vercel.app/",
+      "github_url": "https://github.com/Aryan-K24/founder-companion",
+      "tech": ["Gemini API", "Next.js", "TypeScript", "Parallel Search Architecture", "Tailwind CSS"],
+      "description": "A market-intelligence platform designed to help early-stage founders evaluate ideas using real evidence rather than generic chatbot encouragement. Combines parallel live searches for global competitors, Indian market players, and failed-startup post-mortems with Gemini-based synthesis. Features category-aware analysis, structured outputs, rate limiting, and resilient fallback behavior."
+    },
+    {
+      "name": "StreamAI",
+      "status": "Live Web Application",
+      "github_url": "https://github.com/Aryan-K24/Stream-Ai-chat",
+      "tech": ["Next.js", "TypeScript", "Streaming LLM Architecture", "React Context"],
+      "description": "A real-time streaming conversational assistant that renders responses token-by-token as they arrive. Architected with React Context and a reducer pattern to separate message flow and UI updates cleanly."
+    },
+    {
+      "name": "Campus & College Workflow Automations",
+      "status": "Production Automations at RV University",
+      "github_url": "https://github.com/Aryan-K24",
+      "tech": ["Python", "Playwright", "Browser Automation", "Scripting"],
+      "description": "Engineered workflow and browser automation suites using Python and Playwright to automate repetitive administrative data processing, student record coordination, and club operations at RV University."
+    },
+    {
+      "name": "Sage Campus",
+      "status": "Live Web Application",
+      "github_url": "https://github.com/Aryan-K24/Sage-Campus",
+      "tech": ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "NIRF Ranking Data"],
+      "description": "Helps Indian students discover and compare colleges using authentic NIRF ranking data, cutting through scattered admissions information."
+    },
+    {
+      "name": "JSON Schema Studio",
+      "tech": ["React", "TypeScript", "ReactFlow"],
+      "description": "Interactive developer tool for visual schema modeling and complex state manipulation."
+    }
+  ]
+}
