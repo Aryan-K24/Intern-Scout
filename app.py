@@ -899,6 +899,8 @@ STUDIO_LIGHT_TEMPLATE = """
 """
 
 @app.route("/")
+@app.route("/api/index")
+@app.route("/api/index.py")
 def index():
     return render_template_string(STUDIO_LIGHT_TEMPLATE, local_ip=LOCAL_IP, port=PORT)
 
