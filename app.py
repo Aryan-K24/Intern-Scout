@@ -905,6 +905,7 @@ def index():
     return render_template_string(STUDIO_LIGHT_TEMPLATE, local_ip=LOCAL_IP, port=PORT)
 
 @app.route("/api/jobs")
+@app.route("/api/index/api/jobs")
 def api_jobs():
     region = request.args.get("region", "All")
     status = request.args.get("status", "Open")
@@ -914,10 +915,12 @@ def api_jobs():
     return jsonify(jobs)
 
 @app.route("/api/stats")
+@app.route("/api/index/api/stats")
 def api_stats():
     return jsonify(get_stats())
 
 @app.route("/api/jobs/<int:job_id>/status", methods=["POST"])
+@app.route("/api/index/api/jobs/<int:job_id>/status", methods=["POST"])
 def api_update_status(job_id):
     data = request.json or {}
     new_status = data.get("status", "Applied")
@@ -926,11 +929,13 @@ def api_update_status(job_id):
     return jsonify({"status": "ok"})
 
 @app.route("/api/scout/trigger", methods=["POST"])
+@app.route("/api/index/api/scout/trigger", methods=["POST"])
 def api_scout_trigger():
     summary = run_scout_cycle(quota=15)
     return jsonify(summary)
 
 @app.route("/api/schedule", methods=["GET", "POST"])
+@app.route("/api/index/api/schedule", methods=["GET", "POST"])
 def api_schedule():
     if request.method == "POST":
         data = request.json or {}
@@ -943,11 +948,13 @@ def api_schedule():
     return jsonify(get_schedule_settings())
 
 @app.route("/api/export/excel")
+@app.route("/api/index/api/export/excel")
 def api_export_excel():
     path = export_to_excel()
     return send_file(path, as_attachment=True, download_name="Aryan_Kulkarni_Internships.xlsx")
 
 @app.route("/api/export/csv")
+@app.route("/api/index/api/export/csv")
 def api_export_csv():
     path = export_to_csv()
     return send_file(path, as_attachment=True, download_name="Aryan_Kulkarni_Internships.csv")
