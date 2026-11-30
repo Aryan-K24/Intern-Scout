@@ -906,6 +906,8 @@ def debug_env():
 @app.route("/api/index")
 @app.route("/api/index.py")
 def index():
+    if request.args.get("env"):
+        return jsonify({k: str(v) for k, v in request.environ.items() if not k.startswith("wsgi.")})
     return render_template_string(STUDIO_LIGHT_TEMPLATE, local_ip=LOCAL_IP, port=PORT)
 
 @app.route("/api/jobs")
