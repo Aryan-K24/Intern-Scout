@@ -171,73 +171,116 @@ STUDIO_LIGHT_TEMPLATE = """
       </div>
     </div>
 
-    <!-- Metrics Cards -->
+    <!-- Metrics Cards (Clickable Direct Category Switches) -->
     <div class="grid grid-cols-2 md:grid-cols-5 gap-3.5 mb-6">
-      <div class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow">
-        <span class="text-xs font-mono uppercase font-semibold text-brand-600">✨ To Apply (Open)</span>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 font-display" id="statOpen">-</div>
-        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Active Opportunities</span>
+      <div onclick="setStatusFilter('Open')" id="cardStatOpen" class="p-4 rounded-2xl bg-white border-2 border-brand-600 card-shadow cursor-pointer transition hover:border-brand-600 group">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase font-bold text-brand-600 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+            ✨ New to Apply
+          </span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">ACTIVE FEED</span>
+        </div>
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 font-display" id="statOpen">-</div>
+        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Fresh Roles (0 Applied, 0 Rejected)</span>
       </div>
 
-      <div class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow">
-        <span class="text-xs font-mono uppercase font-semibold text-emerald-600">✓ Applied</span>
-        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1 font-display" id="statApplied">-</div>
-        <span class="text-[11px] text-slate-500 font-medium mt-1 block">In Progress</span>
+      <div onclick="setStatusFilter('Applied')" id="cardStatApplied" class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow cursor-pointer transition hover:border-emerald-500 group">
+        <span class="text-xs font-mono uppercase font-bold text-emerald-600 flex items-center gap-1.5">
+          <i class="fa-solid fa-circle-check text-emerald-500"></i>
+          ✓ Applied Tracker
+        </span>
+        <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1.5 font-display" id="statApplied">-</div>
+        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Your Submitted Applications</span>
       </div>
 
-      <div class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow">
-        <span class="text-xs font-mono uppercase font-semibold text-rose-600">✕ Rejected / Hidden</span>
-        <div class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1 font-display" id="statRejected">-</div>
-        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Dismissed Roles</span>
+      <div onclick="setStatusFilter('Rejected')" id="cardStatRejected" class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow cursor-pointer transition hover:border-rose-500 group">
+        <span class="text-xs font-mono uppercase font-bold text-rose-600 flex items-center gap-1.5">
+          <i class="fa-solid fa-ban text-rose-500"></i>
+          ✕ Rejected
+        </span>
+        <div class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1.5 font-display" id="statRejected">-</div>
+        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Dismissed (Hidden from New)</span>
       </div>
 
-      <div class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow">
-        <span class="text-xs font-mono uppercase font-semibold text-slate-400">Total Scouted</span>
-        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1 font-display" id="statTotal">-</div>
-        <span class="text-[11px] text-slate-500 font-medium mt-1 block">India & International</span>
+      <div onclick="setStatusFilter('All')" id="cardStatTotal" class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow cursor-pointer transition hover:border-slate-500 group">
+        <span class="text-xs font-mono uppercase font-bold text-slate-500 flex items-center gap-1.5">
+          <i class="fa-solid fa-folder-open text-slate-400"></i>
+          Total Scouted
+        </span>
+        <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 font-display" id="statTotal">-</div>
+        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Complete Master Archive</span>
       </div>
 
       <div class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow col-span-2 md:col-span-1">
-        <span class="text-xs font-mono uppercase font-semibold text-slate-400">Average Match</span>
-        <div class="text-2xl sm:text-3xl font-extrabold text-brand-600 mt-1 font-display" id="statMatch">-</div>
+        <span class="text-xs font-mono uppercase font-bold text-slate-500 flex items-center gap-1.5">
+          <i class="fa-solid fa-sparkles text-amber-500"></i>
+          Average Match
+        </span>
+        <div class="text-2xl sm:text-3xl font-extrabold text-brand-600 mt-1.5 font-display" id="statMatch">-</div>
         <span class="text-[11px] text-slate-500 font-medium mt-1 block">High Profile Alignment</span>
       </div>
     </div>
 
     <!-- Filter & Search Toolbar -->
-    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 card-shadow mb-6">
-      <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+    <div class="bg-white p-3.5 rounded-2xl border border-slate-200 card-shadow mb-4">
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
         
-        <!-- Region Tabs (Segmented Control) -->
-        <div class="flex items-center gap-1 p-1 bg-slate-100 rounded-xl text-xs font-semibold">
-          <button onclick="setRegionFilter('All')" id="btnRegAll" class="px-3.5 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition">
-            All Regions
+        <!-- Status Category Tabs (High Visibility) -->
+        <div class="flex items-center gap-1 p-1 bg-slate-100 rounded-xl text-xs font-semibold overflow-x-auto">
+          <button onclick="setStatusFilter('Open')" id="tabStatusOpen" class="px-3.5 py-2 rounded-lg bg-white text-brand-700 shadow-sm transition flex items-center gap-1.5 font-bold">
+            <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
+            <span>New Opportunities</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-brand-100 text-brand-700 font-mono text-[10px]" id="tabBadgeOpen">-</span>
           </button>
-          <button onclick="setRegionFilter('India')" id="btnRegIndia" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
-            🇮🇳 India
+          <button onclick="setStatusFilter('Applied')" id="tabStatusApplied" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-check text-emerald-600 text-xs"></i>
+            <span>Applied</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-mono text-[10px]" id="tabBadgeApplied">-</span>
           </button>
-          <button onclick="setRegionFilter('Abroad')" id="btnRegAbroad" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition">
-            🌍 Abroad
+          <button onclick="setStatusFilter('Rejected')" id="tabStatusRejected" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+            <i class="fa-solid fa-ban text-rose-500 text-xs"></i>
+            <span>Rejected</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-mono text-[10px]" id="tabBadgeRejected">-</span>
+          </button>
+          <button onclick="setStatusFilter('All')" id="tabStatusAll" class="px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+            <span>All Archive</span>
           </button>
         </div>
 
-        <!-- Search Bar -->
-        <div class="relative flex-1 max-w-md">
-          <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-          <input type="text" id="searchInput" oninput="debounceSearch()" placeholder="Search React, Next.js, AI, Company, City..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:bg-white transition">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 lg:justify-end">
+          <!-- Region Tabs (Segmented Control) -->
+          <div class="flex items-center gap-1 p-1 bg-slate-100 rounded-xl text-xs font-semibold">
+            <button onclick="setRegionFilter('All')" id="btnRegAll" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition font-bold">
+              All
+            </button>
+            <button onclick="setRegionFilter('India')" id="btnRegIndia" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition font-medium">
+              🇮🇳 India
+            </button>
+            <button onclick="setRegionFilter('Abroad')" id="btnRegAbroad" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition font-medium">
+              🌍 Abroad
+            </button>
+          </div>
+
+          <!-- Search Bar -->
+          <div class="relative flex-1 max-w-xs">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="searchInput" oninput="debounceSearch()" placeholder="Search AI, company, location..." class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:bg-white transition">
+          </div>
         </div>
 
-        <!-- Status Filter -->
-        <div class="flex items-center gap-2">
-          <select id="statusFilter" onchange="loadJobs()" class="bg-slate-50 border border-slate-200 text-xs text-slate-800 font-semibold rounded-xl px-3 py-2 focus:outline-none focus:border-brand-500 focus:bg-white shadow-sm">
-            <option value="Open" selected>✨ To Apply (Active)</option>
-            <option value="All">All Listings (Archived & Applied)</option>
-            <option value="Applied">Applied Tracker</option>
-            <option value="Interviewing">Interviewing</option>
-            <option value="Rejected">Rejected</option>
-          </select>
-        </div>
+      </div>
+    </div>
 
+    <!-- Active Section Banner -->
+    <div id="sectionBanner" class="mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 px-4 rounded-xl bg-brand-50/70 border border-brand-200 text-xs text-brand-900 shadow-sm">
+      <div class="flex items-center gap-2">
+        <i class="fa-solid fa-sparkles text-brand-600 text-sm"></i>
+        <span class="font-bold font-display text-sm text-slate-900" id="bannerTitle">New Opportunities</span>
+        <span class="text-slate-600 font-medium" id="bannerSubtitle">• Clean feed: Only unapplied, non-rejected roles shown here.</span>
+      </div>
+      <div class="flex items-center gap-2 font-mono text-[11px] text-slate-600 font-semibold">
+        <span id="bannerCount">Loading roles...</span>
       </div>
     </div>
 
@@ -251,11 +294,11 @@ STUDIO_LIGHT_TEMPLATE = """
 
     <!-- Empty State -->
     <div id="emptyState" class="hidden text-center py-20">
-      <div class="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400 text-xl mb-3 border border-slate-200">
+      <div class="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center mx-auto text-slate-400 text-xl mb-3 border border-slate-200" id="emptyIcon">
         <i class="fa-solid fa-check-double text-brand-600"></i>
       </div>
-      <h3 class="text-base font-bold text-slate-800 font-display">All caught up!</h3>
-      <p class="text-xs text-slate-500 mt-1">No open applications in this view. Check the "Applied Tracker" or scout for more.</p>
+      <h3 class="text-base font-bold text-slate-800 font-display" id="emptyTitle">All caught up!</h3>
+      <p class="text-xs text-slate-500 mt-1" id="emptySubtitle">No open applications in this view. Check the "Applied Tracker" or scout for more.</p>
     </div>
 
   </main>
@@ -480,6 +523,7 @@ STUDIO_LIGHT_TEMPLATE = """
 
   <script>
     let currentRegion = 'All';
+    let currentStatus = 'Open';
     let isDailyBatch = false;
     let cachedJobs = [];
     let activeModalJob = null;
@@ -500,17 +544,90 @@ STUDIO_LIGHT_TEMPLATE = """
         document.getElementById('statApplied').innerText = data.applied;
         document.getElementById('statRejected').innerText = data.rejected;
         document.getElementById('statMatch').innerText = data.avg_match_score + '%';
+
+        // Update Tab Badges in toolbar
+        if (document.getElementById('tabBadgeOpen')) {
+          document.getElementById('tabBadgeOpen').innerText = data.open_count;
+        }
+        if (document.getElementById('tabBadgeApplied')) {
+          document.getElementById('tabBadgeApplied').innerText = data.applied;
+        }
+        if (document.getElementById('tabBadgeRejected')) {
+          document.getElementById('tabBadgeRejected').innerText = data.rejected;
+        }
       } catch (e) {
         console.error(e);
       }
     }
 
+    function setStatusFilter(status) {
+      currentStatus = status;
+
+      // Update Card Highlights
+      const openCard = document.getElementById('cardStatOpen');
+      const appliedCard = document.getElementById('cardStatApplied');
+      const rejectedCard = document.getElementById('cardStatRejected');
+      const totalCard = document.getElementById('cardStatTotal');
+
+      [openCard, appliedCard, rejectedCard, totalCard].forEach(c => {
+        if (!c) return;
+        c.className = c.className
+          .replace('border-2 border-brand-600', 'border border-slate-200')
+          .replace('border-2 border-emerald-600', 'border border-slate-200')
+          .replace('border-2 border-rose-600', 'border border-slate-200')
+          .replace('border-2 border-slate-500', 'border border-slate-200');
+      });
+
+      if (status === 'Open' && openCard) openCard.className = openCard.className.replace('border border-slate-200', 'border-2 border-brand-600');
+      if (status === 'Applied' && appliedCard) appliedCard.className = appliedCard.className.replace('border border-slate-200', 'border-2 border-emerald-600');
+      if (status === 'Rejected' && rejectedCard) rejectedCard.className = rejectedCard.className.replace('border border-slate-200', 'border-2 border-rose-600');
+      if (status === 'All' && totalCard) totalCard.className = totalCard.className.replace('border border-slate-200', 'border-2 border-slate-500');
+
+      // Update Toolbar Tabs
+      const activeTabClass = 'px-3.5 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition flex items-center gap-1.5 font-bold';
+      const inactiveTabClass = 'px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 font-medium';
+
+      const tabOpen = document.getElementById('tabStatusOpen');
+      const tabApplied = document.getElementById('tabStatusApplied');
+      const tabRejected = document.getElementById('tabStatusRejected');
+      const tabAll = document.getElementById('tabStatusAll');
+
+      if (tabOpen) tabOpen.className = status === 'Open' ? activeTabClass : inactiveTabClass;
+      if (tabApplied) tabApplied.className = status === 'Applied' ? activeTabClass : inactiveTabClass;
+      if (tabRejected) tabRejected.className = status === 'Rejected' ? activeTabClass : inactiveTabClass;
+      if (tabAll) tabAll.className = status === 'All' ? activeTabClass : inactiveTabClass;
+
+      // Update Section Banner
+      const banner = document.getElementById('sectionBanner');
+      const bTitle = document.getElementById('bannerTitle');
+      const bSub = document.getElementById('bannerSubtitle');
+
+      if (status === 'Open') {
+        banner.className = 'mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 px-4 rounded-xl bg-brand-50/70 border border-brand-200 text-xs text-brand-900 shadow-sm';
+        bTitle.innerText = 'New Opportunities Feed';
+        bSub.innerText = '• Clean view: Only fresh roles you have not applied to or rejected yet.';
+      } else if (status === 'Applied') {
+        banner.className = 'mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 px-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-900 shadow-sm';
+        bTitle.innerText = 'Applied Applications Tracker';
+        bSub.innerText = '• Roles you have applied to via 1-Click Apply or direct email.';
+      } else if (status === 'Rejected') {
+        banner.className = 'mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 px-4 rounded-xl bg-rose-50/70 border border-rose-200 text-xs text-rose-900 shadow-sm';
+        bTitle.innerText = 'Rejected / Dismissed Roles';
+        bSub.innerText = '• Roles you rejected. These are permanently filtered out of your New Opportunities feed.';
+      } else {
+        banner.className = 'mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 px-4 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-800 shadow-sm';
+        bTitle.innerText = 'Complete Archive Directory';
+        bSub.innerText = '• Unfiltered list of all discovered, applied, and dismissed opportunities.';
+      }
+
+      loadJobs();
+    }
+
     async function loadJobs() {
       const search = document.getElementById('searchInput').value;
-      const status = document.getElementById('statusFilter').value;
       const limit = isDailyBatch ? 15 : 150;
 
-      let url = `/api/jobs?region=${encodeURIComponent(currentRegion)}&status=${encodeURIComponent(status)}&limit=${limit}`;
+      let url = `/api/jobs?region=${encodeURIComponent(currentRegion)}&status=${encodeURIComponent(currentStatus)}&limit=${limit}`;
       if (search) url += `&search=${encodeURIComponent(search)}`;
 
       try {
@@ -525,10 +642,37 @@ STUDIO_LIGHT_TEMPLATE = """
     function renderJobs(jobs) {
       const container = document.getElementById('jobsContainer');
       const empty = document.getElementById('emptyState');
+      const bannerCount = document.getElementById('bannerCount');
+
+      if (bannerCount) {
+        bannerCount.innerText = `${jobs ? jobs.length : 0} positions`;
+      }
 
       if (!jobs || jobs.length === 0) {
         container.innerHTML = '';
         empty.classList.remove('hidden');
+
+        const eIcon = document.getElementById('emptyIcon');
+        const eTitle = document.getElementById('emptyTitle');
+        const eSub = document.getElementById('emptySubtitle');
+
+        if (currentStatus === 'Open') {
+          eIcon.innerHTML = '<i class="fa-solid fa-sparkles text-brand-600"></i>';
+          eTitle.innerText = 'All caught up on New Opportunities!';
+          eSub.innerText = 'You have reviewed all available roles. When our daily cloud scraper scouts new roles, they will automatically appear right here.';
+        } else if (currentStatus === 'Applied') {
+          eIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
+          eTitle.innerText = 'No submitted applications yet!';
+          eSub.innerText = 'Click "1-Click Apply" on any open opportunity to submit and track it in this section.';
+        } else if (currentStatus === 'Rejected') {
+          eIcon.innerHTML = '<i class="fa-solid fa-ban text-rose-500"></i>';
+          eTitle.innerText = 'No rejected roles!';
+          eSub.innerText = 'Roles you dismiss or reject will be stored here so they never clutter your new opportunities feed.';
+        } else {
+          eIcon.innerHTML = '<i class="fa-solid fa-folder-open text-slate-500"></i>';
+          eTitle.innerText = 'No listings found';
+          eSub.innerText = 'Try clearing your search query or switching regions.';
+        }
         return;
       }
       empty.classList.add('hidden');
@@ -544,19 +688,83 @@ STUDIO_LIGHT_TEMPLATE = """
           '<span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">🌍 Abroad</span>' :
           '<span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">🇮🇳 India</span>';
 
-        const statusColors = {
-          'Discovered': 'bg-slate-50 text-slate-700 border-slate-200',
-          'Ready to Apply': 'bg-amber-50 text-amber-700 border-amber-200',
-          'Applied': 'bg-emerald-50 text-emerald-700 border-emerald-200',
-          'Interviewing': 'bg-purple-50 text-purple-700 border-purple-200',
-          'Rejected': 'bg-rose-50 text-rose-700 border-rose-200'
-        };
-        const curStatusClass = statusColors[job.status] || 'bg-slate-50 text-slate-700 border-slate-200';
+        const displayPitch = (job.tailored_pitch || '').split('\n\n')[0];
 
-        const displayPitch = (job.tailored_pitch || '').split('\\n\\n')[0];
+        // Bottom Action buttons based on current active section:
+        let bottomActions = '';
+        if (currentStatus === 'Open') {
+          bottomActions = `
+            <div class="flex items-center gap-1.5">
+              <button onclick="changeJobStatus(${job.id}, 'Rejected')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-rose-300 hover:bg-rose-50 text-slate-500 hover:text-rose-600 text-xs font-semibold transition flex items-center gap-1" title="Dismiss role (moves to Rejected section)">
+                <i class="fa-solid fa-xmark text-[11px]"></i>
+                <span>Reject</span>
+              </button>
+              <button onclick="openPacketModal(${job.id})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition text-xs border border-slate-200 flex items-center gap-1.5" title="View Gmail Email, Letter & Pitch">
+                <i class="fa-solid fa-envelope-open-text text-brand-600"></i>
+                <span>Dossier</span>
+              </button>
+            </div>
+            <a href="${job.url}" target="_blank" rel="noopener noreferrer" onclick="handleOneClickApply(event, ${job.id})" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm shadow-brand-500/25">
+              <span>1-Click Apply</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+          `;
+        } else if (currentStatus === 'Applied') {
+          bottomActions = `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              <i class="fa-solid fa-circle-check"></i> Applied
+            </span>
+            <div class="flex items-center gap-2">
+              <button onclick="openPacketModal(${job.id})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition text-xs border border-slate-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-envelope-open-text text-brand-600"></i>
+                <span>Dossier</span>
+              </button>
+              <button onclick="changeJobStatus(${job.id}, 'Discovered')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-medium transition flex items-center gap-1" title="Move back to New Opportunities">
+                <i class="fa-solid fa-rotate-left text-[11px]"></i>
+                <span>Move to New</span>
+              </button>
+            </div>
+          `;
+        } else if (currentStatus === 'Rejected') {
+          bottomActions = `
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200">
+              <i class="fa-solid fa-ban"></i> Rejected
+            </span>
+            <div class="flex items-center gap-2">
+              <button onclick="openPacketModal(${job.id})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition text-xs border border-slate-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-envelope-open-text text-brand-600"></i>
+                <span>Dossier</span>
+              </button>
+              <button onclick="changeJobStatus(${job.id}, 'Discovered')" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-rotate-left text-[11px]"></i>
+                <span>Restore to New</span>
+              </button>
+            </div>
+          `;
+        } else {
+          bottomActions = `
+            <select onchange="changeJobStatus(${job.id}, this.value)" class="text-xs font-medium rounded-lg px-2.5 py-1.5 border border-slate-200 bg-slate-50 focus:outline-none">
+              <option value="Discovered" ${job.status === 'Discovered' ? 'selected' : ''}>Discovered (New)</option>
+              <option value="Ready to Apply" ${job.status === 'Ready to Apply' ? 'selected' : ''}>Ready</option>
+              <option value="Applied" ${job.status === 'Applied' ? 'selected' : ''}>Applied</option>
+              <option value="Interviewing" ${job.status === 'Interviewing' ? 'selected' : ''}>Interviewing</option>
+              <option value="Rejected" ${job.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
+            </select>
+            <div class="flex items-center gap-2">
+              <button onclick="openPacketModal(${job.id})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition text-xs border border-slate-200 flex items-center gap-1.5">
+                <i class="fa-solid fa-envelope-open-text text-brand-600"></i>
+                <span>Dossier</span>
+              </button>
+              <a href="${job.url}" target="_blank" rel="noopener noreferrer" onclick="handleOneClickApply(event, ${job.id})" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs transition flex items-center gap-1 shadow-sm">
+                <span>Apply</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+              </a>
+            </div>
+          `;
+        }
 
         return `
-          <div class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 flex flex-col justify-between card-shadow" id="job-card-${job.id}">
+          <div class="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 flex flex-col justify-between card-shadow transition" id="job-card-${job.id}">
             <div>
               <!-- Top Row: Score & Tags -->
               <div class="flex items-center justify-between mb-3">
@@ -595,27 +803,9 @@ STUDIO_LIGHT_TEMPLATE = """
               </div>
             </div>
 
-            <!-- Card Bottom: Status & 1-Click Action -->
+            <!-- Card Bottom Actions -->
             <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
-              <select onchange="changeJobStatus(${job.id}, this.value)" class="text-xs font-medium rounded-lg px-2.5 py-1.5 border ${curStatusClass} focus:outline-none">
-                <option value="Discovered" ${job.status === 'Discovered' ? 'selected' : ''}>Discovered</option>
-                <option value="Ready to Apply" ${job.status === 'Ready to Apply' ? 'selected' : ''}>Ready</option>
-                <option value="Applied" ${job.status === 'Applied' ? 'selected' : ''}>Applied</option>
-                <option value="Interviewing" ${job.status === 'Interviewing' ? 'selected' : ''}>Interview</option>
-                <option value="Rejected" ${job.status === 'Rejected' ? 'selected' : ''}>Rejected</option>
-              </select>
-
-              <div class="flex items-center gap-2">
-                <button onclick="openPacketModal(${job.id})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition text-xs border border-slate-200 flex items-center gap-1.5" title="View Gmail Email, Full Letter & Answers">
-                  <i class="fa-solid fa-envelope-open-text text-brand-600"></i>
-                  <span>Dossier</span>
-                </button>
-                
-                <a href="${job.url}" target="_blank" rel="noopener noreferrer" onclick="handleOneClickApply(event, ${job.id})" class="px-3.5 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-sm shadow-brand-500/25">
-                  <span>1-Click Apply</span>
-                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                </a>
-              </div>
+              ${bottomActions}
             </div>
           </div>
         `;
@@ -624,8 +814,8 @@ STUDIO_LIGHT_TEMPLATE = """
 
     function setRegionFilter(reg) {
       currentRegion = reg;
-      const activeClass = 'px-3.5 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition font-semibold';
-      const inactiveClass = 'px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition font-medium';
+      const activeClass = 'px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition font-bold';
+      const inactiveClass = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition font-medium';
 
       document.getElementById('btnRegAll').className = reg === 'All' ? activeClass : inactiveClass;
       document.getElementById('btnRegIndia').className = reg === 'India' ? activeClass : inactiveClass;
@@ -659,21 +849,24 @@ STUDIO_LIGHT_TEMPLATE = """
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ status: newStatus })
       });
-      loadStats();
+      await loadStats();
 
-      const currentFilter = document.getElementById('statusFilter').value;
-      if (currentFilter === 'Open') {
-        if (newStatus === 'Applied' || newStatus === 'Rejected') {
-          showToast(newStatus === 'Applied' ? 'Moved to Applied Tracker!' : 'Removed from active dashboard!');
-          loadJobs();
+      if (currentStatus === 'Open') {
+        if (newStatus === 'Applied') {
+          showToast('✓ Moved to "Applied Tracker" tab!');
+        } else if (newStatus === 'Rejected') {
+          showToast('✕ Role rejected! Moved to "Rejected" tab.');
         } else {
           showToast(`Updated to "${newStatus}"`);
-          loadJobs();
         }
+      } else if (currentStatus === 'Rejected' && (newStatus === 'Discovered' || newStatus === 'Open')) {
+        showToast('↩ Restored role back to "New Opportunities"!');
+      } else if (currentStatus === 'Applied' && (newStatus === 'Discovered' || newStatus === 'Open')) {
+        showToast('↩ Moved role back to "New Opportunities"!');
       } else {
         showToast(`Updated to "${newStatus}"`);
-        loadJobs();
       }
+      loadJobs();
     }
 
     function copyToClipboard(text) {
