@@ -898,6 +898,10 @@ STUDIO_LIGHT_TEMPLATE = """
 </html>
 """
 
+@app.route("/debug/env")
+def debug_env():
+    return jsonify({k: str(v) for k, v in request.environ.items() if not k.startswith("wsgi.")})
+
 @app.route("/")
 @app.route("/api/index")
 @app.route("/api/index.py")
