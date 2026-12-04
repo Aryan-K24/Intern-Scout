@@ -714,8 +714,12 @@ STUDIO_LIGHT_TEMPLATE = """
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
               <i class="fa-solid fa-circle-check"></i> Applied
             </span>
-            <div class="flex items-center gap-2">
-              <button onclick="openPacketModal(${job.id})" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition text-xs border border-slate-200 flex items-center gap-1.5">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <button onclick="changeJobStatus(${job.id}, 'Rejected')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-rose-300 hover:bg-rose-50 text-slate-500 hover:text-rose-600 text-xs font-semibold transition flex items-center gap-1" title="Mark as rejected (moves to Rejected section)">
+                <i class="fa-solid fa-xmark text-[11px]"></i>
+                <span>Rejected</span>
+              </button>
+              <button onclick="openPacketModal(${job.id})" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition text-xs border border-slate-200 flex items-center gap-1.5">
                 <i class="fa-solid fa-envelope-open-text text-brand-600"></i>
                 <span>Dossier</span>
               </button>
@@ -804,7 +808,7 @@ STUDIO_LIGHT_TEMPLATE = """
             </div>
 
             <!-- Card Bottom Actions -->
-            <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
               ${bottomActions}
             </div>
           </div>
@@ -861,6 +865,8 @@ STUDIO_LIGHT_TEMPLATE = """
         }
       } else if (currentStatus === 'Rejected' && (newStatus === 'Discovered' || newStatus === 'Open')) {
         showToast('↩ Restored role back to "New Opportunities"!');
+      } else if (currentStatus === 'Applied' && newStatus === 'Rejected') {
+        showToast('✕ Marked as Rejected! Moved to "Rejected" tab.');
       } else if (currentStatus === 'Applied' && (newStatus === 'Discovered' || newStatus === 'Open')) {
         showToast('↩ Moved role back to "New Opportunities"!');
       } else {
