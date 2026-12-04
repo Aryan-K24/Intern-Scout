@@ -688,7 +688,7 @@ STUDIO_LIGHT_TEMPLATE = """
           '<span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">🌍 Abroad</span>' :
           '<span class="text-[11px] font-mono font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">🇮🇳 India</span>';
 
-        const displayPitch = (job.tailored_pitch || '').split('\n\n')[0];
+        const displayPitch = (job.tailored_pitch || '').split('\\n\\n')[0];
 
         // Bottom Action buttons based on current active section:
         let bottomActions = '';
@@ -1121,8 +1121,8 @@ def api_update_status(job_id):
     update_job_status(job_id, new_status, notes)
     return jsonify({"status": "ok"})
 
-@app.route("/api/scout/trigger", methods=["POST"])
-@app.route("/api/index/api/scout/trigger", methods=["POST"])
+@app.route("/api/scout/trigger", methods=["GET", "POST"])
+@app.route("/api/index/api/scout/trigger", methods=["GET", "POST"])
 def api_scout_trigger():
     summary = run_scout_cycle(quota=15)
     return jsonify(summary)

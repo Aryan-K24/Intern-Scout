@@ -200,7 +200,8 @@ def get_stats():
 
 def export_to_excel(output_path=None):
     if not output_path:
-        output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "internships_tracker.xlsx")
+        base_dir = "/tmp" if os.environ.get("VERCEL") == "1" else os.path.dirname(os.path.abspath(__file__))
+        output_path = os.path.join(base_dir, "internships_tracker.xlsx")
     
     conn = get_connection()
     df = pd.read_sql_query("""
@@ -240,7 +241,8 @@ def export_to_excel(output_path=None):
 
 def export_to_csv(output_path=None):
     if not output_path:
-        output_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "internships_tracker.csv")
+        base_dir = "/tmp" if os.environ.get("VERCEL") == "1" else os.path.dirname(os.path.abspath(__file__))
+        output_path = os.path.join(base_dir, "internships_tracker.csv")
     conn = get_connection()
     df = pd.read_sql_query("SELECT * FROM internships ORDER BY match_score DESC, discovered_at DESC", conn)
     conn.close()
