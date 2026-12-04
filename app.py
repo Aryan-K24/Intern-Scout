@@ -172,35 +172,44 @@ STUDIO_LIGHT_TEMPLATE = """
     </div>
 
     <!-- Metrics Cards (Clickable Direct Category Switches) -->
-    <div class="grid grid-cols-2 md:grid-cols-5 gap-3.5 mb-6">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 mb-6">
       <div onclick="setStatusFilter('Open')" id="cardStatOpen" class="p-4 rounded-2xl bg-white border-2 border-brand-600 card-shadow cursor-pointer transition hover:border-brand-600 group">
-        <div class="flex items-center justify-between">
+        <div class="flex items-center justify-between gap-1">
           <span class="text-xs font-mono uppercase font-bold text-brand-600 flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
-            ✨ New to Apply
+            New Roles
           </span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">ACTIVE FEED</span>
+          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-brand-50 text-brand-700 border border-brand-200">FEED</span>
         </div>
         <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 font-display" id="statOpen">-</div>
-        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Fresh Roles (0 Applied, 0 Rejected)</span>
+        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Fresh to Review</span>
+      </div>
+
+      <div onclick="setStatusFilter('Pending Review')" id="cardStatPendingReview" class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow cursor-pointer transition hover:border-amber-500 group">
+        <span class="text-xs font-mono uppercase font-bold text-amber-600 flex items-center gap-1.5">
+          <i class="fa-solid fa-hourglass-half text-amber-500"></i>
+          Pending Review
+        </span>
+        <div class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-1.5 font-display" id="statPendingReview">-</div>
+        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Opened Links to Confirm</span>
       </div>
 
       <div onclick="setStatusFilter('Applied')" id="cardStatApplied" class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow cursor-pointer transition hover:border-emerald-500 group">
         <span class="text-xs font-mono uppercase font-bold text-emerald-600 flex items-center gap-1.5">
           <i class="fa-solid fa-circle-check text-emerald-500"></i>
-          ✓ Applied Tracker
+          Applied
         </span>
         <div class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1.5 font-display" id="statApplied">-</div>
-        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Your Submitted Applications</span>
+        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Confirmed Submissions</span>
       </div>
 
       <div onclick="setStatusFilter('Rejected')" id="cardStatRejected" class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow cursor-pointer transition hover:border-rose-500 group">
         <span class="text-xs font-mono uppercase font-bold text-rose-600 flex items-center gap-1.5">
           <i class="fa-solid fa-ban text-rose-500"></i>
-          ✕ Rejected
+          Rejected
         </span>
         <div class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1.5 font-display" id="statRejected">-</div>
-        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Dismissed (Hidden from New)</span>
+        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Dismissed / Closed</span>
       </div>
 
       <div onclick="setStatusFilter('All')" id="cardStatTotal" class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow cursor-pointer transition hover:border-slate-500 group">
@@ -209,63 +218,80 @@ STUDIO_LIGHT_TEMPLATE = """
           Total Scouted
         </span>
         <div class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 font-display" id="statTotal">-</div>
-        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Complete Master Archive</span>
+        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Master Archive</span>
       </div>
 
-      <div class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow col-span-2 md:col-span-1">
+      <div class="p-4 rounded-2xl bg-white border border-slate-200 card-shadow">
         <span class="text-xs font-mono uppercase font-bold text-slate-500 flex items-center gap-1.5">
-          <i class="fa-solid fa-sparkles text-amber-500"></i>
-          Average Match
+          <i class="fa-solid fa-sparkles text-brand-500"></i>
+          Avg Match
         </span>
         <div class="text-2xl sm:text-3xl font-extrabold text-brand-600 mt-1.5 font-display" id="statMatch">-</div>
-        <span class="text-[11px] text-slate-500 font-medium mt-1 block">High Profile Alignment</span>
+        <span class="text-[11px] text-slate-500 font-medium mt-1 block">Profile Alignment</span>
       </div>
     </div>
 
     <!-- Filter & Search Toolbar -->
     <div class="bg-white p-3.5 rounded-2xl border border-slate-200 card-shadow mb-4">
-      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+      <div class="flex flex-col xl:flex-row items-stretch xl:items-center justify-between gap-3">
         
         <!-- Status Category Tabs (High Visibility) -->
         <div class="flex items-center gap-1 p-1 bg-slate-100 rounded-xl text-xs font-semibold overflow-x-auto">
-          <button onclick="setStatusFilter('Open')" id="tabStatusOpen" class="px-3.5 py-2 rounded-lg bg-white text-brand-700 shadow-sm transition flex items-center gap-1.5 font-bold">
+          <button onclick="setStatusFilter('Open')" id="tabStatusOpen" class="px-3 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition flex items-center gap-1.5 font-bold whitespace-nowrap">
             <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
-            <span>New Opportunities</span>
+            <span>New</span>
             <span class="px-1.5 py-0.5 rounded-full bg-brand-100 text-brand-700 font-mono text-[10px]" id="tabBadgeOpen">-</span>
           </button>
-          <button onclick="setStatusFilter('Applied')" id="tabStatusApplied" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <button onclick="setStatusFilter('Pending Review')" id="tabStatusPendingReview" class="px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 whitespace-nowrap">
+            <i class="fa-solid fa-hourglass-half text-amber-500 text-xs"></i>
+            <span>Pending Review</span>
+            <span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-700 font-mono text-[10px]" id="tabBadgePendingReview">-</span>
+          </button>
+          <button onclick="setStatusFilter('Applied')" id="tabStatusApplied" class="px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 whitespace-nowrap">
             <i class="fa-solid fa-circle-check text-emerald-600 text-xs"></i>
             <span>Applied</span>
             <span class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-mono text-[10px]" id="tabBadgeApplied">-</span>
           </button>
-          <button onclick="setStatusFilter('Rejected')" id="tabStatusRejected" class="px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
+          <button onclick="setStatusFilter('Rejected')" id="tabStatusRejected" class="px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 whitespace-nowrap">
             <i class="fa-solid fa-ban text-rose-500 text-xs"></i>
             <span>Rejected</span>
             <span class="px-1.5 py-0.5 rounded-full bg-slate-200 text-slate-700 font-mono text-[10px]" id="tabBadgeRejected">-</span>
           </button>
-          <button onclick="setStatusFilter('All')" id="tabStatusAll" class="px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5">
-            <span>All Archive</span>
+          <button onclick="setStatusFilter('All')" id="tabStatusAll" class="px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 whitespace-nowrap">
+            <span>All</span>
           </button>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-1 lg:justify-end">
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1 xl:justify-end">
           <!-- Region Tabs (Segmented Control) -->
-          <div class="flex items-center gap-1 p-1 bg-slate-100 rounded-xl text-xs font-semibold">
-            <button onclick="setRegionFilter('All')" id="btnRegAll" class="px-3 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition font-bold">
+          <div class="flex items-center gap-1 p-1 bg-slate-100 rounded-xl text-xs font-semibold shrink-0">
+            <button onclick="setRegionFilter('All')" id="btnRegAll" class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm transition font-bold">
               All
             </button>
-            <button onclick="setRegionFilter('India')" id="btnRegIndia" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition font-medium">
+            <button onclick="setRegionFilter('India')" id="btnRegIndia" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition font-medium">
               🇮🇳 India
             </button>
-            <button onclick="setRegionFilter('Abroad')" id="btnRegAbroad" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition font-medium">
+            <button onclick="setRegionFilter('Abroad')" id="btnRegAbroad" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition font-medium">
               🌍 Abroad
             </button>
           </div>
 
-          <!-- Search Bar -->
-          <div class="relative flex-1 max-w-xs">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
-            <input type="text" id="searchInput" oninput="debounceSearch()" placeholder="Search AI, company, location..." class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:bg-white transition">
+          <!-- Accurate Multi-Word Search Bar -->
+          <div class="relative flex-1 min-w-[200px] max-w-xs">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+            <input type="text" id="searchInput" oninput="debounceSearch()" placeholder="Search skills, company, city, remote..." class="w-full pl-8 pr-7 py-1.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-500 focus:bg-white transition">
+            <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs px-1" title="Clear search">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <!-- Sort Selector -->
+          <div class="shrink-0">
+            <select id="sortFilter" onchange="loadJobs()" class="w-full sm:w-auto bg-slate-50 border border-slate-200 text-xs text-slate-700 font-semibold rounded-xl px-3 py-1.5 focus:outline-none focus:border-brand-500 focus:bg-white shadow-sm">
+              <option value="match" selected>Sort: Best Match</option>
+              <option value="newest">Sort: Newest First</option>
+              <option value="oldest">Sort: Oldest First</option>
+            </select>
           </div>
         </div>
 
@@ -541,6 +567,7 @@ STUDIO_LIGHT_TEMPLATE = """
         const data = await res.json();
         document.getElementById('statTotal').innerText = data.total;
         document.getElementById('statOpen').innerText = data.open_count;
+        document.getElementById('statPendingReview').innerText = data.pending_review || 0;
         document.getElementById('statApplied').innerText = data.applied;
         document.getElementById('statRejected').innerText = data.rejected;
         document.getElementById('statMatch').innerText = data.avg_match_score + '%';
@@ -548,6 +575,9 @@ STUDIO_LIGHT_TEMPLATE = """
         // Update Tab Badges in toolbar
         if (document.getElementById('tabBadgeOpen')) {
           document.getElementById('tabBadgeOpen').innerText = data.open_count;
+        }
+        if (document.getElementById('tabBadgePendingReview')) {
+          document.getElementById('tabBadgePendingReview').innerText = data.pending_review || 0;
         }
         if (document.getElementById('tabBadgeApplied')) {
           document.getElementById('tabBadgeApplied').innerText = data.applied;
@@ -563,36 +593,51 @@ STUDIO_LIGHT_TEMPLATE = """
     function setStatusFilter(status) {
       currentStatus = status;
 
+      // Default to Newest First when checking Pending Review, Applied, or Rejected so just-clicked roles appear on top
+      const sortEl = document.getElementById('sortFilter');
+      if (sortEl) {
+        if (status === 'Pending Review' || status === 'Applied' || status === 'Rejected') {
+          sortEl.value = 'newest';
+        } else {
+          sortEl.value = 'match';
+        }
+      }
+
       // Update Card Highlights
       const openCard = document.getElementById('cardStatOpen');
+      const pendingCard = document.getElementById('cardStatPendingReview');
       const appliedCard = document.getElementById('cardStatApplied');
       const rejectedCard = document.getElementById('cardStatRejected');
       const totalCard = document.getElementById('cardStatTotal');
 
-      [openCard, appliedCard, rejectedCard, totalCard].forEach(c => {
+      [openCard, pendingCard, appliedCard, rejectedCard, totalCard].forEach(c => {
         if (!c) return;
         c.className = c.className
           .replace('border-2 border-brand-600', 'border border-slate-200')
+          .replace('border-2 border-amber-500', 'border border-slate-200')
           .replace('border-2 border-emerald-600', 'border border-slate-200')
           .replace('border-2 border-rose-600', 'border border-slate-200')
           .replace('border-2 border-slate-500', 'border border-slate-200');
       });
 
       if (status === 'Open' && openCard) openCard.className = openCard.className.replace('border border-slate-200', 'border-2 border-brand-600');
+      if (status === 'Pending Review' && pendingCard) pendingCard.className = pendingCard.className.replace('border border-slate-200', 'border-2 border-amber-500');
       if (status === 'Applied' && appliedCard) appliedCard.className = appliedCard.className.replace('border border-slate-200', 'border-2 border-emerald-600');
       if (status === 'Rejected' && rejectedCard) rejectedCard.className = rejectedCard.className.replace('border border-slate-200', 'border-2 border-rose-600');
       if (status === 'All' && totalCard) totalCard.className = totalCard.className.replace('border border-slate-200', 'border-2 border-slate-500');
 
       // Update Toolbar Tabs
-      const activeTabClass = 'px-3.5 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition flex items-center gap-1.5 font-bold';
-      const inactiveTabClass = 'px-3.5 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 font-medium';
+      const activeTabClass = 'px-3 py-2 rounded-lg bg-white text-slate-900 shadow-sm transition flex items-center gap-1.5 font-bold whitespace-nowrap';
+      const inactiveTabClass = 'px-3 py-2 rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1.5 font-medium whitespace-nowrap';
 
       const tabOpen = document.getElementById('tabStatusOpen');
+      const tabPending = document.getElementById('tabStatusPendingReview');
       const tabApplied = document.getElementById('tabStatusApplied');
       const tabRejected = document.getElementById('tabStatusRejected');
       const tabAll = document.getElementById('tabStatusAll');
 
       if (tabOpen) tabOpen.className = status === 'Open' ? activeTabClass : inactiveTabClass;
+      if (tabPending) tabPending.className = status === 'Pending Review' ? activeTabClass : inactiveTabClass;
       if (tabApplied) tabApplied.className = status === 'Applied' ? activeTabClass : inactiveTabClass;
       if (tabRejected) tabRejected.className = status === 'Rejected' ? activeTabClass : inactiveTabClass;
       if (tabAll) tabAll.className = status === 'All' ? activeTabClass : inactiveTabClass;
@@ -605,29 +650,40 @@ STUDIO_LIGHT_TEMPLATE = """
       if (status === 'Open') {
         banner.className = 'mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 px-4 rounded-xl bg-brand-50/70 border border-brand-200 text-xs text-brand-900 shadow-sm';
         bTitle.innerText = 'New Opportunities Feed';
-        bSub.innerText = '• Clean view: Only fresh roles you have not applied to or rejected yet.';
+        bSub.innerText = '• Clean feed: Only fresh roles you have not opened, applied to, or rejected yet.';
+      } else if (status === 'Pending Review') {
+        banner.className = 'mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 px-4 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-950 shadow-sm';
+        bTitle.innerText = 'Pending Review (Opened Links)';
+        bSub.innerText = '• Links you clicked to inspect — confirm whether you Applied, Rejected, or want to move back to New.';
       } else if (status === 'Applied') {
         banner.className = 'mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 px-4 rounded-xl bg-emerald-50/70 border border-emerald-200 text-xs text-emerald-900 shadow-sm';
         bTitle.innerText = 'Applied Applications Tracker';
-        bSub.innerText = '• Roles you have applied to via 1-Click Apply or direct email.';
+        bSub.innerText = '• Confirmed applications you submitted. Mark Rejected if a company turns you down.';
       } else if (status === 'Rejected') {
         banner.className = 'mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 px-4 rounded-xl bg-rose-50/70 border border-rose-200 text-xs text-rose-900 shadow-sm';
         bTitle.innerText = 'Rejected / Dismissed Roles';
-        bSub.innerText = '• Roles you rejected. These are permanently filtered out of your New Opportunities feed.';
+        bSub.innerText = '• Roles you rejected. Permanently hidden from your New Opportunities feed.';
       } else {
         banner.className = 'mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 px-4 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-800 shadow-sm';
         bTitle.innerText = 'Complete Archive Directory';
-        bSub.innerText = '• Unfiltered list of all discovered, applied, and dismissed opportunities.';
+        bSub.innerText = '• Master directory across New, Pending Review, Applied, and Rejected roles.';
       }
 
       loadJobs();
     }
 
     async function loadJobs() {
-      const search = document.getElementById('searchInput').value;
+      const searchInput = document.getElementById('searchInput');
+      const search = searchInput ? searchInput.value : '';
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) {
+        clearBtn.classList.toggle('hidden', !search.trim());
+      }
+      const sortEl = document.getElementById('sortFilter');
+      const sort = sortEl ? sortEl.value : 'match';
       const limit = isDailyBatch ? 15 : 150;
 
-      let url = `/api/jobs?region=${encodeURIComponent(currentRegion)}&status=${encodeURIComponent(currentStatus)}&limit=${limit}`;
+      let url = `/api/jobs?region=${encodeURIComponent(currentRegion)}&status=${encodeURIComponent(currentStatus)}&sort=${encodeURIComponent(sort)}&limit=${limit}`;
       if (search) url += `&search=${encodeURIComponent(search)}`;
 
       try {
@@ -636,6 +692,14 @@ STUDIO_LIGHT_TEMPLATE = """
         renderJobs(cachedJobs);
       } catch (e) {
         console.error(e);
+      }
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      if (input) {
+        input.value = '';
+        loadJobs();
       }
     }
 
@@ -658,12 +722,16 @@ STUDIO_LIGHT_TEMPLATE = """
 
         if (currentStatus === 'Open') {
           eIcon.innerHTML = '<i class="fa-solid fa-sparkles text-brand-600"></i>';
-          eTitle.innerText = 'All caught up on New Opportunities!';
-          eSub.innerText = 'You have reviewed all available roles. When our daily cloud scraper scouts new roles, they will automatically appear right here.';
+          eTitle.innerText = 'No matching New Opportunities!';
+          eSub.innerText = 'Try adjusting your search keywords, or check Pending Review / Applied tabs.';
+        } else if (currentStatus === 'Pending Review') {
+          eIcon.innerHTML = '<i class="fa-solid fa-hourglass-half text-amber-500"></i>';
+          eTitle.innerText = 'No roles pending review!';
+          eSub.innerText = 'When you click "1-Click Apply" on an opportunity to inspect the portal, it moves here so you can confirm Applied, Rejected, or Move to New.';
         } else if (currentStatus === 'Applied') {
           eIcon.innerHTML = '<i class="fa-solid fa-circle-check text-emerald-600"></i>';
-          eTitle.innerText = 'No submitted applications yet!';
-          eSub.innerText = 'Click "1-Click Apply" on any open opportunity to submit and track it in this section.';
+          eTitle.innerText = 'No confirmed applications yet!';
+          eSub.innerText = 'Confirm your applications from "Pending Review" or mark them directly from a Dossier.';
         } else if (currentStatus === 'Rejected') {
           eIcon.innerHTML = '<i class="fa-solid fa-ban text-rose-500"></i>';
           eTitle.innerText = 'No rejected roles!';
@@ -709,6 +777,34 @@ STUDIO_LIGHT_TEMPLATE = """
               <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
           `;
+        } else if (currentStatus === 'Pending Review') {
+          bottomActions = `
+            <div class="flex items-center gap-1.5 flex-wrap w-full justify-between">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="changeJobStatus(${job.id}, 'Applied')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition flex items-center gap-1 shadow-sm" title="Confirm you applied">
+                  <i class="fa-solid fa-check text-[11px]"></i>
+                  <span>Applied</span>
+                </button>
+                <button onclick="changeJobStatus(${job.id}, 'Rejected')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:border-rose-300 hover:bg-rose-50 text-slate-600 hover:text-rose-600 text-xs font-semibold transition flex items-center gap-1" title="Mark as rejected / not eligible">
+                  <i class="fa-solid fa-xmark text-[11px]"></i>
+                  <span>Rejected</span>
+                </button>
+                <button onclick="changeJobStatus(${job.id}, 'Discovered')" class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-slate-600 text-xs font-medium transition flex items-center gap-1" title="Move back to New Opportunities">
+                  <i class="fa-solid fa-rotate-left text-[11px]"></i>
+                  <span>To New</span>
+                </button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="openPacketModal(${job.id})" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition text-xs border border-slate-200 flex items-center gap-1" title="View Dossier">
+                  <i class="fa-solid fa-envelope-open-text text-brand-600"></i>
+                  <span>Dossier</span>
+                </button>
+                <a href="${job.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-brand-50 hover:bg-brand-100 text-brand-700 font-semibold text-xs border border-brand-200 transition flex items-center gap-1" title="Re-open link">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+              </div>
+            </div>
+          `;
         } else if (currentStatus === 'Applied') {
           bottomActions = `
             <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
@@ -749,6 +845,7 @@ STUDIO_LIGHT_TEMPLATE = """
           bottomActions = `
             <select onchange="changeJobStatus(${job.id}, this.value)" class="text-xs font-medium rounded-lg px-2.5 py-1.5 border border-slate-200 bg-slate-50 focus:outline-none">
               <option value="Discovered" ${job.status === 'Discovered' ? 'selected' : ''}>Discovered (New)</option>
+              <option value="Pending Review" ${job.status === 'Pending Review' ? 'selected' : ''}>Pending Review</option>
               <option value="Ready to Apply" ${job.status === 'Ready to Apply' ? 'selected' : ''}>Ready</option>
               <option value="Applied" ${job.status === 'Applied' ? 'selected' : ''}>Applied</option>
               <option value="Interviewing" ${job.status === 'Interviewing' ? 'selected' : ''}>Interviewing</option>
@@ -856,10 +953,22 @@ STUDIO_LIGHT_TEMPLATE = """
       await loadStats();
 
       if (currentStatus === 'Open') {
-        if (newStatus === 'Applied') {
-          showToast('✓ Moved to "Applied Tracker" tab!');
+        if (newStatus === 'Pending Review') {
+          showToast('⏳ Opened portal & moved to "Pending Review"!');
+        } else if (newStatus === 'Applied') {
+          showToast('✓ Moved to "Applied" tab!');
         } else if (newStatus === 'Rejected') {
           showToast('✕ Role rejected! Moved to "Rejected" tab.');
+        } else {
+          showToast(`Updated to "${newStatus}"`);
+        }
+      } else if (currentStatus === 'Pending Review') {
+        if (newStatus === 'Applied') {
+          showToast('✓ Confirmed Applied! Moved to "Applied" tab.');
+        } else if (newStatus === 'Rejected') {
+          showToast('✕ Marked Rejected! Moved to "Rejected" tab.');
+        } else if (newStatus === 'Discovered' || newStatus === 'Open') {
+          showToast('↩ Moved back to "New Opportunities"!');
         } else {
           showToast(`Updated to "${newStatus}"`);
         }
@@ -905,8 +1014,8 @@ STUDIO_LIGHT_TEMPLATE = """
       const clipText = `${job.tailored_pitch}\\n\\nPortfolio: https://aryankulkarni.vercel.app/\\nBudget Buddy (Play Store): https://play.google.com/store/apps/details?id=app.budgetbuddy.finance\\nFounder Companion (Foundry): https://founder-companion.vercel.app/\\nGitHub: https://github.com/Aryan-K24\\nLinkedIn: https://www.linkedin.com/in/aryan-kulkarni24/\\nContact: +91 9449537187 | kulkarni.aryan247@gmail.com`;
       copyToClipboard(clipText);
 
-      changeJobStatus(jobId, 'Applied');
-      showToast('Copied tailored pitch & project links to clipboard! Opening portal...');
+      changeJobStatus(jobId, 'Pending Review');
+      showToast('Copied pitch & links! Moved to "Pending Review" to confirm after viewing.');
     }
 
     function openPacketModal(jobId) {
@@ -973,9 +1082,9 @@ STUDIO_LIGHT_TEMPLATE = """
 
       const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(toEmail)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       window.open(gmailUrl, '_blank');
-      changeJobStatus(activeModalJob.id, 'Applied');
+      changeJobStatus(activeModalJob.id, 'Pending Review');
       closePacketModal();
-      showToast('Opened pre-filled draft in Gmail and marked as Applied!');
+      showToast('Opened Gmail draft & moved to "Pending Review" — confirm once sent!');
     }
 
     function copyEmailBody() {
@@ -1109,8 +1218,9 @@ def api_jobs():
     region = request.args.get("region", "All")
     status = request.args.get("status", "Open")
     search = request.args.get("search", "")
+    sort = request.args.get("sort", "match")
     limit = int(request.args.get("limit", 150))
-    jobs = get_jobs(region=region, status=status, search=search, limit=limit)
+    jobs = get_jobs(region=region, status=status, search=search, sort=sort, limit=limit)
     return jsonify(jobs)
 
 @app.route("/api/stats")
